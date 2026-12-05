@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "location": {
+      "name": "Spartanburg",
+      "admin1": "South Carolina",
+      "country": "United States",
+      "latitude": 35.03,
+      "longitude": -81.95,
+      "timezone": "America/New_York"
+    },
+    "current": {
+      "time": "2026-11-12T14:00",
+      "temperature_2m": 57.1,
+      "relative_humidity_2m": 62,
+      "apparent_temperature": 55.4,
+      "precipitation": 0.0,
+      "weather_code": 3,
+      "wind_speed_10m": 8.2
+    },
+    "daily": {
+      "temperature_2m_max": 64.2,
+      "temperature_2m_min": 45.9,
+      "precipitation_probability_max": 10
+    }
+  },
+  {
+    "id": 2,
+    "location": {
+      "name": "Greenville",
+      "admin1": "South Carolina",
+      "country": "United States",
+      "latitude": 34.85,
+      "longitude": -82.4,
+      "timezone": "America/New_York"
+    },
+    "current": {
+      "time": "2026-11-12T14:00",
+      "temperature_2m": 59.3,
+      "relative_humidity_2m": 55,
+      "apparent_temperature": 58.1,
+      "precipitation": 0.0,
+      "weather_code": 1,
+      "wind_speed_10m": 6.5
+    },
+    "daily": {
+      "temperature_2m_max": 66.0,
+      "temperature_2m_min": 47.3,
+      "precipitation_probability_max": 5
+    }
+  },
+  {
+    "id": 3,
+    "location": {
+      "name": "Charlotte",
+      "admin1": "North Carolina",
+      "country": "United States",
+      "latitude": 35.23,
+      "longitude": -80.84,
+      "timezone": "America/New_York"
+    },
+    "current": {
+      "time": "2026-11-12T14:00",
+      "temperature_2m": 55.8,
+      "relative_humidity_2m": 78,
+      "apparent_temperature": 53.9,
+      "precipitation": 0.04,
+      "weather_code": 61,
+      "wind_speed_10m": 10.7
+    },
+    "daily": {
+      "temperature_2m_max": 62.4,
+      "temperature_2m_min": 49.1,
+      "precipitation_probability_max": 80
+    }
+  }
+]
