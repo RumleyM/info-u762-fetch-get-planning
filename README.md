@@ -5,7 +5,7 @@
 ## Contents
 
 - `api-plan.md` — the full plan: API selection (Open-Meteo), Fetch GET request structure (base URL, path and query parameters, worked examples), expected responses, error handling, UI and state management, form handling, technology stack, and data/development flow diagrams.
-- `data-sample.json` — a sample of the data the planned app displays: three location records in the same shape the Open-Meteo Forecast API returns.
+- `data-sample.json` — simplified sample data for UI testing: three location records with the fields the planned app displays, in the shape of the Open-Meteo Forecast API response.
 
 ## Related artifacts (Module 4 series, same course)
 

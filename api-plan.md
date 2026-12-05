@@ -23,6 +23,8 @@ I chose the **Open-Meteo Weather API** (https://open-meteo.com/). It is one of t
 - Location data via Geocoding: name, country, admin region, latitude, longitude, timezone, population
 
 **My planned application:** a small weather dashboard web app called **WeatherFetch**. The user types a city name in a form, the app resolves the city to coordinates, fetches the forecast, and renders current conditions, an hourly strip, and a 7-day outlook, with conditional styling (for example, rain warnings in blue, heat warnings in orange).
+**REST principles:** my app follows REST. Each resource is identified by a unique URL, and the standard HTTP methods do the work — GET requests retrieve weather and location data, while POST requests will be used to submit information to the planned Python backend. Each request is stateless: it contains all the information needed to process it, without relying on any previous requests, so the server does not need to remember anything between calls.
+
 ## 2. Fetch GET Requests
 
 ### Base URL
@@ -43,6 +45,16 @@ Every request URL is built as **base URL + path + query string**:
 
 - **Path parameters** select the resource. In `https://api.open-meteo.com/v1/forecast`, the path is `/v1/forecast`: the `v1` segment pins version 1 of the API, and `forecast` names the resource. On the Geocoding host, the same pattern gives `/v1/search`. Changing the path segment changes which endpoint answers.
 - **Query parameters** customize the request. They follow the `?`, are written as `key=value`, and are joined with `&`. Open-Meteo is query-driven: coordinates, which variables to return, units, timezone, and how many days are all query parameters.
+### Endpoint mapping
+
+The endpoints this app uses, in one table:
+
+| Endpoint | Method | Purpose |
+| --- | --- | --- |
+| `/v1/search` | GET | Retrieves city coordinates and location information. |
+| `/v1/forecast` | GET | Retrieves current weather and forecast data. |
+| `/api/favorites` | POST | Submits a favorite city to the planned Python Flask backend. |
+
 ### Example requests
 **Example 1 — Geocoding (turn a city name into coordinates):**
 
@@ -92,7 +104,7 @@ A successful call returns:
 - **Hourly series**: parallel arrays `hourly.time[]`, `hourly.temperature_2m[]`, `hourly.precipitation_probability[]` — the same index is the same hour
 - **Daily series**: parallel arrays `daily.time[]`, `daily.temperature_2m_max[]`, `daily.temperature_2m_min[]`, `daily.sunrise[]`, `daily.sunset[]`, `daily.precipitation_probability_max[]`
 
-**How much comes back per request:** the Geocoding call returns up to 5 matching places (`count=5`), and my client uses the first one. The Forecast call returns one location object per request: the current conditions, the hourly series, and 7 daily records (`forecast_days=7`). A sample in exactly this shape — three location records carrying the fields listed above — is saved in this repository as `data-sample.json`.
+**How much comes back per request:** the Geocoding call returns up to 5 matching places (`count=5`), and my client uses the first one. The Forecast call returns one location object per request: the current conditions, the hourly series, and 7 daily records (`forecast_days=7`). A simplified sample for UI testing — three location records carrying the fields listed above — is saved in this repository as `data-sample.json`. It keeps the fields my UI displays and leaves out the full hourly and daily arrays.
 ## 4. Error Handling
 
 The client wraps every Fetch call in `try/catch` and plans for these cases:
@@ -131,6 +143,23 @@ WeatherFetch has one form: the city search form at the top of the page.
 - **Validation, before anything is sent:** the city name is trimmed. If it is empty, the form does not fetch, and the message area says "Type a city name first." If Geocoding returns no match, that is treated as a validation failure too — "Place not found — check the spelling" — and the Forecast call is never made.
 - **Success and error responses:** on success, the results area fills in and a short line confirms what is being shown ("Showing weather for Spartanburg, South Carolina"). On any error, the message area shows the error from Section 4, the form keeps what the user typed, and the user can fix it and submit again.
 
+### The favorite-city form (planned Flask version)
+
+The favorite city form will validate that the city name is not empty and that the selected temperature unit is either Fahrenheit or Celsius. JavaScript will convert the validated form values into a JSON payload using `JSON.stringify()`.
+
+Example JSON payload:
+
+```json
+{
+  "city": "Spartanburg",
+  "latitude": 35.03,
+  "longitude": -81.95,
+  "temperature_unit": "fahrenheit"
+}
+```
+
+The payload will be submitted to `/api/favorites` using a POST request with the `Content-Type: application/json` header. The planned Python Flask backend will return `201 Created` for a successful submission or `400 Bad Request` for invalid data. I do not need to build this backend for this assignment — only to outline how it will work.
+
 ## 7. Data Flow and Development Plan
 
 **Data flow (one search):**
@@ -164,5 +193,6 @@ User types a city and clicks Search
 5. Add rendering, then the error and loading states.
 6. Test with a known city (Spartanburg), an unknown city, and the network off; fix what breaks.
 7. Commit in small steps to this repository with clear messages.
+8. After development and testing, deploy the client-side application using GitHub Pages, and test the deployed application to confirm that the API requests, form validation, dynamic rendering, and error handling work correctly.
 
 **Security note:** this plan uses only keyless public endpoints, so there are no credentials to store or leak. If a future version adds a keyed API, the key would live in a server-side proxy or an environment variable — never in this public repository or in browser code.
